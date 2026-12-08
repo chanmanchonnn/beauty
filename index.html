@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Салонная революция — гид по бьюти-индустрии</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --cream: #f6f1e9; --cream-2: #efe7da; --ink: #23281f; --ink-soft: #5c6152;
+    --olive: #6b7d45; --olive-dark: #4a5a2e; --terra: #c96f4a;
+    --line: #d8cfbf; --radius: 18px; --max-w: 1120px;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--ink); font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.65; overflow-x: hidden; }
+  ::selection { background: var(--terra); color: #fff; }
+  .blob { position: fixed; border-radius: 50%; filter: blur(70px); opacity: .22; z-index: 0; pointer-events: none; }
+  .blob-a { width: 420px; height: 420px; background: var(--olive); top: -120px; right: -140px; animation: drift 16s ease-in-out infinite alternate; }
+  .blob-b { width: 360px; height: 360px; background: var(--terra); top: 40%; left: -160px; animation: drift 20s ease-in-out infinite alternate-reverse; }
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(60px,80px) scale(1.15); } }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; align-items: center; justify-content: space-between; padding: 16px 36px; background: rgba(246,241,233,.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav-logo { font-weight: 800; letter-spacing: 1px; font-size: 17px; color: var(--olive-dark); }
+  .nav-logo span { color: var(--terra); }
+  .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav-links a { position: relative; color: var(--ink-soft); text-decoration: none; font-size: 14px; padding: 8px 14px; transition: color .25s; }
+  .nav-links a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; background: var(--terra); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.22,1,.36,1); }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .hero { position: relative; z-index: 1; min-height: 92vh; max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; padding: 150px 24px 80px; }
+  .hero-kicker { display: inline-block; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--terra); border-bottom: 2px solid var(--terra); padding-bottom: 6px; margin-bottom: 26px; opacity: 0; animation: slideFade .8s cubic-bezier(.22,1,.36,1) .1s forwards; }
+  .hero h1 { font-size: clamp(40px, 6.4vw, 76px); line-height: 1.05; font-weight: 800; letter-spacing: -1.5px; opacity: 0; animation: slideFade .9s cubic-bezier(.22,1,.36,1) .25s forwards; }
+  .hero h1 em { font-style: normal; color: var(--olive-dark); position: relative; white-space: nowrap; }
+  .hero h1 em::after { content: ''; position: absolute; left: 0; bottom: 6px; width: 100%; height: 10px; background: rgba(201,111,74,.25); border-radius: 6px; transform: scaleX(0); transform-origin: left; animation: underline .9s cubic-bezier(.22,1,.36,1) 1s forwards; }
+  @keyframes underline { to { transform: scaleX(1); } }
+  .hero p { margin-top: 24px; color: var(--ink-soft); font-size: 17.5px; max-width: 520px; opacity: 0; animation: slideFade .9s cubic-bezier(.22,1,.36,1) .4s forwards; }
+  .hero-btns { margin-top: 38px; display: flex; gap: 14px; flex-wrap: wrap; opacity: 0; animation: slideFade .9s cubic-bezier(.22,1,.36,1) .55s forwards; }
+  @keyframes slideFade { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+  .hero-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; box-shadow: 0 24px 60px rgba(35,40,31,.1); opacity: 0; animation: floatIn 1s cubic-bezier(.22,1,.36,1) .5s forwards; }
+  @keyframes floatIn { from { opacity: 0; transform: translateY(40px) rotate(2deg); } to { opacity: 1; transform: rotate(-1.5deg); } }
+  .hero-card:hover { animation: none; transform: rotate(0); transition: transform .5s; }
+  .hero-card h3 { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: var(--olive); margin-bottom: 18px; }
+  .stat { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+  .stat:last-child { border-bottom: none; }
+  .stat b { font-size: 30px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--ink-soft); font-size: 14px; }
+  .ticker { position: relative; z-index: 1; background: var(--olive-dark); color: var(--cream); overflow: hidden; padding: 14px 0; transform: rotate(-1deg) scale(1.02); }
+  .ticker-track { display: flex; gap: 0; white-space: nowrap; animation: marquee 28s linear infinite; }
+  .ticker-track span { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; padding: 0 28px; }
+  .ticker-track span::after { content: '✦'; color: var(--terra); margin-left: 56px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  main { position: relative; z-index: 1; }
+  section.sec { max-width: var(--max-w); margin: 0 auto; padding: 110px 24px; scroll-margin-top: 80px; }
+  body:not(.js-off) section.sec { transition: opacity .9s ease, transform .9s cubic-bezier(.22,1,.36,1); }
+  section.sec.visible { opacity: 1; transform: none; }
+  .sec-head { display: flex; gap: 28px; align-items: flex-start; margin-bottom: 52px; }
+  .num { font-size: clamp(48px,6vw,72px); font-weight: 800; color: transparent; -webkit-text-stroke: 1.5px var(--terra); line-height: 1; flex-shrink: 0; }
+  .sec-head h2 { font-size: clamp(26px,3.6vw,40px); letter-spacing: -.5px; max-width: 640px; }
+  .sec-head p { color: var(--ink-soft); margin-top: 10px; max-width: 560px; }
+  /* QA: numbered rows, two columns */
+  .qa-cols, .cat-pane.active { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; align-items: start; }
+  .cat-pane { display: none; }
+  .qa { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: box-shadow .3s, border-color .3s, transform .3s; }
+  .qa:hover { border-color: var(--olive); box-shadow: 0 10px 26px rgba(35,40,31,.08); transform: translateY(-2px); }
+  .qa.open { border-color: var(--olive); box-shadow: 0 14px 34px rgba(35,40,31,.1); }
+  .qa.open .qa-i { background: var(--olive-dark); color: var(--cream); }
+  .qa-q { width: 100%; display: flex; gap: 16px; align-items: center; text-align: left; padding: 20px 22px; background: none; border: none; cursor: pointer; font-family: inherit; font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.4; transition: color .25s; }
+  .qa-q:hover { color: var(--olive-dark); }
+  .qa-i { flex-shrink: 0; margin-left: auto; width: 32px; height: 32px; border-radius: 50%; background: var(--cream-2); color: var(--olive-dark); display: grid; place-items: center; font-size: 17px; font-style: normal; font-weight: 700; transition: transform .4s cubic-bezier(.22,1,.36,1), background .35s, color .35s; }
+  .qa-i::before { content: '+'; }
+  .qa.open .qa-i { transform: rotate(135deg); }
+  .qa-a { max-height: 0; overflow: hidden; transition: max-height .5s cubic-bezier(.22,1,.36,1); }
+  .qa-ai { padding: 0 22px 22px; margin: 0 22px 0; padding-left: 0; border-top: 1px dashed var(--line); padding-top: 16px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.65; }
+  .qa-ai strong { color: var(--ink); }
+  .qa-ai ul, .qa-ai ol { margin: 8px 0 0 18px; }
+  .qa-ai li { margin-bottom: 4px; }
+  /* category chips */
+  .cat-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+  .cat-tab { padding: 11px 22px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink-soft); font-size: 14px; font-weight: 600; cursor: pointer; user-select: none; transition: all .3s cubic-bezier(.22,1,.36,1); }
+  .cat-tab:hover { border-color: var(--olive); color: var(--ink); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(35,40,31,.08); }
+  .cat-tab.active { background: var(--olive-dark); border-color: var(--olive-dark); color: var(--cream); box-shadow: 0 8px 20px rgba(61,74,47,.3); }
+  /* other sections */
+  .tl-item { position: relative; padding: 0 0 46px 60px; transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+  .tl-item.vis, .reveal.vis, .myth.vis, .gl.vis { opacity: 1; transform: none; }
+  body.js-off .tl-item, body.js-off .myth, body.js-off .gl, body.js-off .reveal { opacity: 1; transform: none; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before { content: ''; position: absolute; left: 13px; top: 30px; bottom: 0; width: 2px; background: var(--line); }
+  .tl-item:last-child::before { display: none; }
+  .tl-dot { position: absolute; left: 0; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--olive-dark); color: var(--cream); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+  .tl-item h3 { font-size: 20px; margin-bottom: 6px; }
+  .tl-item p { color: var(--ink-soft); max-width: 620px; font-size: 15.5px; }
+  .facts { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 54px; }
+  .fact { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
+  .fact:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(35,40,31,.1); }
+  .fact b { display: block; font-size: 22px; margin-bottom: 8px; color: var(--olive-dark); }
+  .fact span { color: var(--ink-soft); font-size: 14.5px; }
+  /* myths */
+  .myth-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+  .myth { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--terra); border-radius: var(--radius); padding: 24px; transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1), border-color .3s; }
+  .myth:hover { border-color: var(--terra); }
+  .myth-tag { display: inline-block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--terra); border: 1px solid var(--terra); padding: 3px 10px; border-radius: 999px; margin-bottom: 14px; }
+  .myth p { font-weight: 700; margin-bottom: 12px; }
+  .myth-fact { color: var(--ink-soft); font-size: 14.5px; }
+  /* glossary */
+  .gloss { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+  .gl { background: var(--cream-2); border-radius: var(--radius); padding: 18px 22px; transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+  .gl b { color: var(--olive-dark); display: block; margin-bottom: 4px; }
+  .gl span { color: var(--ink-soft); font-size: 14.5px; }
+  /* checklist */
+  .checks { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 34px; max-width: 760px; }
+  .check-item { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; cursor: pointer; border-bottom: 1px dashed var(--line); font-size: 15.5px; }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input { display: none; }
+  .check-item .tick { flex-shrink: 0; width: 24px; height: 24px; border: 2px solid var(--line); border-radius: 7px; display: grid; place-items: center; transition: all .3s; font-size: 14px; color: transparent; margin-top: 2px; }
+  .check-item input:checked + .tick { background: var(--olive-dark); border-color: var(--olive-dark); color: var(--cream); }
+  .check-item input:checked ~ .txt { color: var(--ink-soft); text-decoration: line-through; }
+  /* footer / toTop */
+  footer { position: relative; z-index: 1; background: var(--ink); color: var(--cream); text-align: center; padding: 48px 24px; font-size: 15px; }
+  .foot-dim { color: rgba(246,241,233,.5); font-size: 13px; margin-top: 8px; }
+  #toTop { position: fixed; right: 26px; bottom: 26px; width: 48px; height: 48px; border-radius: 50%; border: none; background: var(--terra); color: #fff; font-size: 20px; cursor: pointer; opacity: 0; transform: translateY(16px); pointer-events: none; transition: all .35s cubic-bezier(.22,1,.36,1); z-index: 800; }
+  #toTop.show { opacity: 1; transform: none; pointer-events: auto; }
+  #toTop:hover { background: var(--olive-dark); }
+  .reveal { transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 130px; } .qa-cols, .cat-pane.active, .gloss { grid-template-columns: 1fr; } .facts, .myth-grid { grid-template-columns: 1fr; } .nav-links { display: none; } .tl-item { padding-left: 48px; } }
+</style>
+</head>
+<body class="js-off">
+<script>document.body.classList.remove('js-off');</script>
+<div id="progress"></div>
+<div class="blob blob-a"></div>
+<div class="blob blob-b"></div>
+<nav>
+  <div class="nav-logo">салонная<span>революция</span></div>
+  <div class="nav-links">
+    <a href="#qa">Вопрос-ответ</a>
+    <a href="#clients">Клиенты спрашивают</a>
+    <a href="#growth">Как войти</a>
+    <a href="#myths">Мифы</a>
+    <a href="#checklist">Чек-лист</a>
+    <a href="#glossary">Словарь</a>
+  </div>
+</nav>
+<header class="hero">
+  <div>
+    <span class="hero-kicker">Гид по индустрии красоты · 2026</span>
+    <h1>Бьюти — это <em>бизнес</em>, а не только кисти и фольга</h1>
+    <p>Разбираем индустрию по-взрослому: вопросы владельцев салонов, будни мастеров, личный бренд, реальные цифры и честные ответы на то, о чём клиенты стесняются спросить.</p>
+    <div class="hero-btns">
+      <a class="btn btn-terra" href="#qa">Разобрать вопросы</a>
+      <a class="btn btn-solid" href="#growth">Путь в профессию</a>
+    </div>
+  </div>
+  <aside class="hero-card">
+    <h3>Индустрия в цифрах</h3>
+    <div class="stat"><b data-count="4700000">0</b><span>мастеров в РФ</span></div>
+    <div class="stat"><b data-count="21" data-suffix="%">0</b><span>рост рынка за год</span></div>
+    <div class="stat"><b data-count="65" data-suffix="%">0</b><span>клиентов возвращаются к «своему» мастеру</span></div>
+    <div class="stat"><b data-count="15" data-suffix=" мин">0</b><span>в среднем на выбор мастера по Instagram</span></div>
+  </aside>
+</header>
+<div class="ticker"><div class="ticker-track">
+  <span>бизнес и управление</span><span>работа мастера</span><span>маркетинг и личный бренд</span><span>финансы</span><span>клиентский сервис</span><span>обучение и развитие</span><span>бизнес и управление</span><span>работа мастера</span><span>маркетинг и личный бренд</span><span>финансы</span><span>клиентский сервис</span><span>обучение и развитие</span>
+</div></div>
+<main>
+<section class="sec" id="qa">
+  <div class="sec-head"><span class="num">01</span><div><h2>Вопрос — ответ</h2><p>Для владельцев, мастеров и маркетологов. Кликните по категории.</p></div></div>
+  <div class="cat-wrap" data-tabs>
+    <div class="cat-tabs">
+      <span class="cat-tab active" data-cat="c1">Бизнес и управление</span>
+      <span class="cat-tab" data-cat="c2">Работа мастера</span>
+      <span class="cat-tab" data-cat="c3">Маркетинг и личный бренд</span>
+      <span class="cat-tab" data-cat="c4">Финансы и цифры</span>
+    </div>
+    <div class="cat-pane active" data-panel="c1">
+      <div class="qa"><button class="qa-q">Стоит ли открывать салон в 2026 году?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p><strong>Да, но с оговорками.</strong> Рынок растёт, конкуренция сместилась в сервис: клиенты выбирают не «где дешевле», а «где удобно». Перед открытием:</p><ul><li>Посчитайте юнит-экономику: аренда + ФОТ + расходники — не более 60% выручки.</li><li>Начните с кабинета или корр-формата, а не с 150 м².</li><li>Закладывайте 6 месяцев операционной подушки.</li></ul></div></div></div>
+      <div class="qa"><button class="qa-q">Как удерживать мастеров, чтобы не уходили с базой?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Мастера уходят не за деньгами, а за ощущением роста и справедливости. Работают: прозрачные проценты, обучение за счёт салона, регулярные встречи 1-на-1. Юридически — соглашение о клиентской базе и защита бренда салона.</p></div></div></div>
+      <div class="qa"><button class="qa-q">Онлайн-запись или администратор на телефоне?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Онлайн-запись поднимает конверсию в 1,5–2 раза: клиент бронирует слот в 23:00, когда салон закрыт. CRM с напоминаниями снижает неявки с 15% до 3–5%. Телефон оставьте для сложных и «дорогих» услуг.</p></div></div></div>
+      <div class="qa"><button class="qa-q">Насколько важна специализация салона?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Критична. Салон «всё для всех» проигрывает нишевым студиям: бровистудия, кудрявый барбершоп, студия окрашивания. Ниша даёт чек выше на 20–40% и дешёвый маркетинг — вы говорите на языке конкретной аудитории.</p></div></div></div>
+    </div>
+    <div class="cat-pane" data-panel="c2">
+      <div class="qa"><button class="qa-q">Как мастеру повысить доход без повышения цен?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Три рычага: допродажи домашнего ухода (плюс 10–15% к чеку), комплексные слоты 2-в-1 (окрашивание + уход) и «возвращаемость» — запись следующего визита в день процедуры. Заранее записанный клиент даёт стабильность, а не разовый чек.</p></div></div></div>
+      <div class="qa"><button class="qa-q">Что делать с клиентом, недовольным результатом?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><ol><li>Выслушать, не оправдываясь — 80% конфликта снимается на этом этапе.</li><li>Предложить коррекцию бесплатно в течение 3–5 дней.</li><li>Если недоволен всё равно — вернуть деньги за услугу и зафиксировать случай: это дешевле волны отзывов.</li></ol></div></div></div>
+      <div class="qa"><button class="qa-q">Как выбрать курсы повышения квалификации?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Смотрите на: портфолио преподавателя (живые работы, не стоки), размер группы (до 8 человек), отработку на моделях и поддержку после курса. Красный флаг — «с нуля до профи за 2 дня».</p></div></div></div>
+      <div class="qa"><button class="qa-q">Как выстроить день мастера, чтобы не выгореть?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Оптимально 5–6 клиентов в день. Ставьте «технические окна» по 30 минут на уборку и перерыв, один день в неделю — без длинных процедур. Выгоревший мастер теряет качество и базу: отдых — часть бизнеса.</p></div></div></div>
+    </div>
+    <div class="cat-pane" data-panel="c3">
+      <div class="qa"><button class="qa-q">Личный бренд мастера: с чего начать с 0 подписчиков?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><ul><li>Контент «до/после» + лицо мастера работает лучше обезличенной ленты.</li><li>3–4 поста в неделю: работы, бэкстейдж, экспертные разборы.</li><li>Локальный хештег и геометки — первые клиенты придут «из района».</li></ul></div></div></div>
+      <div class="qa"><button class="qa-q">Таргет или блогеры: что даёт больше клиентов?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Микроблогеры (1–10 тыс.) дают лучшую конверсию для локального бизнеса — их аудитория доверяет рекомендациям. Таргет работает на холодный охват. Связка: таргет на лид-магнит (скидка на первый визит) + бартер с локальными блогерами раз в месяц.</p></div></div></div>
+      <div class="qa"><button class="qa-q">Как отрабатывать негативные отзывы?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Отвечайте в течение 24 часов, публично и по существу: извинение + конкретное решение + приглашение в личный диалог. Не спорьте публично. Многие клиенты читают ответы на негатив — спокойный ответ рекламирует салон лучше пяти положительных отзывов.</p></div></div></div>
+      <div class="qa"><button class="qa-q">Стоит ли делать программу лояльности со скидками?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Скидки обесценивают услугу. Лучше бонусная ценность: приоритетная запись, бесплатная консультация, мини-уход в подарок на день рождения. Это повышает LTV без падения среднего чека.</p></div></div></div>
+    </div>
+    <div class="cat-pane" data-panel="c4">
+      <div class="qa"><button class="qa-q">Какая наценка на расходники считается нормальной?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Расходники — не более 7–12% от стоимости услуги. Если больше: либо цена занижена, либо закуп неоптимален. Считайте себестоимость каждой процедуры и пересматривайте прайс раз в полгода.</p></div></div></div>
+      <div class="qa"><button class="qa-q">Проценты мастеру: 30, 40 или 50?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Рынок: 30–40% начинающим (материалы и админ за счёт салона), 40–50% мастерам с базой. Главное — считать не «сколько у конкурентов», а что остаётся салону после аренды, ФОТ админа и налогов: минимум 20% от выручки места.</p></div></div></div>
+      <div class="qa"><button class="qa-q">Как считать окупаемость салона?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Формула: инвестиции ÷ (средний чек × число клиентов × маржинальность). Здоровый срок — 18–24 месяца. Если расчёт показывает больше трёх лет — модель нежизнеспособна: меняйте формат или локацию до открытия, а не после.</p></div></div></div>
+      <div class="qa"><button class="qa-q">Самозанятость или ИП для мастера?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Самозанятость (4–6%) — до 2,4 млн ₽ в год, без отчётности: идеальна для старта. ИП нужен при найме сотрудников, работе с юрлицами и торговле. Приближаетесь к лимиту — переходите заранее, а не постфактум.</p></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="clients">
+  <div class="sec-head"><span class="num">02</span><div><h2>Клиенты спрашивают</h2><p>Популярные вопросы гостей салонов — то, о чём они спрашивают на консультации.</p></div></div>
+  <div class="qa-cols">
+    <div class="qa"><button class="qa-q">Сколько продержится результат?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Зависит от процедуры и ухода: окрашивание — 4–6 недель до корней, маникюр — 3–4 недели, ботокс — 3–4 месяца. Мастер называет срок на консультации и объясняет, как уход дома его продлит.</p></div></div></div>
+    <div class="qa"><button class="qa-q">Как подготовиться к процедуре?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><ul><li>Не мойте голову перед окрашиванием (1–2 дня) — естественный жир защищает кожу.</li><li>Перед эпиляцией — скраб за день и без кремов в день визита.</li><li>Приносите референсы: картинка скажет больше слов.</li></ul></div></div></div>
+    <div class="qa"><button class="qa-q">А если мне не понравится результат?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Скажите сразу, а не через неделю: почти всё поправимо на месте бесплатно. Честные салоны всегда предлагают коррекцию — это нормальная практика, а не «скандал».</p></div></div></div>
+    <div class="qa"><button class="qa-q">Можно ли всё успеть за один визит?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Часто да: многие процедуры совмещаются (маникюр + педикюр, стрижка + окрашивание). Но тонирование ресниц перед химическим завиванием и некоторые пары процедур не совмещают — мастер предупредит при записи.</p></div></div></div>
+    <div class="qa"><button class="qa-q">Почему у соседки то же самое стоило дешевле?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Цена складывается из опыта мастера, класса материалов, времени процедуры и аренды кресла. «То же самое» на деле часто разное: сравнивайте не цену, а состав услуги и портфолио мастера.</p></div></div></div>
+    <div class="qa"><button class="qa-q">Как понять, что салон безопасный?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><ul><li>Инструменты в крафт-пакетах или стерилизаторе на виду.</li><li>Одноразовые расходники вскрывают при вас.</li><li>Мастер в перчатках и проводит консультацию до процедуры.</li></ul></div></div></div>
+    <div class="qa"><button class="qa-q">Что если я опоздаю или захочу перенести?<i class="qa-i"></i></button><div class="qa-a"><div class="qa-ai"><p>Стандарт рынка: опоздание до 15 минут — услугу делают в сокращённом виде, больше — возможно, перенесут. Отмена без напоминания за 24 часа может потребовать предоплату в следующий раз. Предупредите заранее — салон всегда пойдёт навстречу.</p></div></div></div>
+  </div>
+</section>
+<section class="sec" id="growth">
+  <div class="sec-head"><span class="num">03</span><div><h2>Путь в индустрии</h2><p>От первого курса до собственного салона — пять этапов, каждый со своей логикой.</p></div></div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-body"><h3>01 · Базовая профессия</h3><p>Курс с дипломом (минимум 2–3 месяца практики). Выбирайте школы с обучением на моделях и преподавателями-практиками, а не «теоретиками». Первые модели — друзья и знакомые за символическую цену.</p></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-body"><h3>02 · Наёмная работа</h3><p>Год-два в салоне или на аренде кресла: скорость, скорость работы с клиентом и стандарты сервиса ставятся именно здесь. Не гонитесь за процентом — гонитесь за потоком клиентов.</p></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-body"><h3>03 · Узкая специализация</h3><p>Один «фирменный» навык (сложное окрашивание, объёмные ресницы, антивозрастной уход) поднимает чек в 2–3 раза быстрее, чем десять средних услуг. Плюс профильные курсы у топ-мастеров.</p></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-body"><h3>04 · Свой бренд</h3><p>Личный блог, запись через онлайн-агрегаторы, своя база клиентов в CRM. Здесь же — первые ученики: обучение других мастеров это и доход, и репутация.</p></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-body"><h3>05 · Салон или студия</h3><p>Открывайте, когда есть своя клиентская база и проверенная команда, а не «по мечте». Минимальный бюджет: аренда + ремонт + оборудование + подушка на 3 месяца работы в минус.</p></div></div>
+  </div>
+  <div class="info-grid">
+    <div class="info-card reveal"><h4>Сколько зарабатывают</h4><p>Мастер-новичок — 40–70 тыс. ₽, специалист с базой — 100–180 тыс., топ-мастер с личным брендом — 250+ тыс. Владелец студии на 4 кресла при загрузке 70% выходит на 200–400 тыс. чистыми.</p></div>
+    <div class="info-card reveal"><h4>Учёба и сертификаты</h4><p>База — аккредитованная школа, дальше — мастер-классы у практиков и международные сертификаты (для профильных направлений). Обновлять навыки — минимум раз в год: техники устаревают.</p></div>
+    <div class="info-card reveal"><h4>Тренды 2026</h4><p>Натуральность и «эффект ухоженности» вместо драматичных перемен, уход как сервис (консультация + домашний протокол), экологичные материалы, онлайн-запись и безналичная оплата как стандарт.</p></div>
+  </div>
+</section>
+<section class="sec" id="checklist">
+  <div class="sec-head"><span class="num">04</span><div><h2>Чек-лист перед записью</h2><p>Отметьте пункты — хороший салон пройдёт их все.</p></div></div>
+  <div class="checklist reveal">
+    <label class="check-item"><input type="checkbox"><span class="tick"></span><span class="txt">Портфолио мастера можно посмотреть онлайн</span></label>
+    <label class="check-item"><input type="checkbox"><span class="tick"></span><span class="txt">Запись ведётся с указанием длительности процедуры</span></label>
+    <label class="check-item"><input type="checkbox"><span class="tick"></span><span class="txt">Есть консультация до процедуры (бесплатно или входит в чек)</span></label>
+    <label class="check-item"><input type="checkbox"><span class="tick"></span><span class="txt">Цена окончательная: без «доплаты за длину» в кассе</span></label>
+    <label class="check-item"><input type="checkbox"><span class="tick"></span><span class="txt">Стерилизация инструментов видна и объяснима</span></label>
+    <label class="check-item"><input type="checkbox"><span class="tick"></span><span class="txt">Есть правила переноса и отмены записи, они не пугают</span></label>
+  </div>
+</section>
+<section class="sec" id="myths">
+  <div class="sec-head"><span class="num">05</span><div><h2>Мифы и факты</h2><p>Три мифа, которые чаще всего мешают и клиентам, и мастерам.</p></div></div>
+  <div class="myth-grid">
+    <div class="myth reveal"><span class="myth-tag">Миф</span><p>«Работа в бьюти — это просто, вот и весь доход»</p><span class="myth-fact">Факт: за кажущейся лёгкостью — здоровье (руки, спина, зрение), постоянное обучение и менеджерские навыки. Профики работают телом и головой одновременно.</span></div>
+    <div class="myth reveal"><span class="myth-tag">Миф</span><p>«Дешёвая акция = способ попробовать»</p><span class="myth-fact">Факт: демпинг чаще означает неопытность или экономию на материалах. Разумная акция — подарочная ценность или пакет, а не услуга за полцены.</span></div>
+    <div class="myth reveal"><span class="myth-tag">Миф</span><p>«Соцсети заменят профессиональное обучение»</p><span class="myth-fact">Факт: ролики учат приёмам, но не технике безопасности, постановке рук и работе с клиентом. Без базового курса «мастер по Reels» остаётся самозванцем.</span></div>
+  </div>
+</section>
+<section class="sec" id="glossary">
+  <div class="sec-head"><span class="num">06</span><div><h2>Словарь новичка</h2><p>Короткие термины, которые слышит каждый, кто приходит в индустрию.</p></div></div>
+  <div class="gloss">
+    <div class="gl reveal"><b>Аренда кресла</b><span>Модель работы: мастер платит салону фиксированную сумму за место и работает независимо.</span></div>
+    <div class="gl reveal"><b>Лифт-ап</b><span>Повышение категории мастера (обычно со 2-го на 1-й разряд) после обучения и сдачи экзамена — автоматически повышает и цены.</span></div>
+    <div class="gl reveal"><b>Средний чек</b><span>Ключевая метрика салона: выручка ÷ число визитов. Растёт через допродажи ухода, а не через подорожание «в лоб».</span></div>
+    <div class="gl reveal"><b>Возвратная запись</b><span>Клиент записывается на следующий визит прямо у кресла. Главный показатель качества сервиса.</span></div>
+    <div class="gl reveal"><b>Топ-мастер</b><span>Мастер с личной клиентской базой: салон его «даёт», а клиент приходит конкретно к нему.</span></div>
+    <div class="gl reveal"><b>Кросс-услуга</b><span>Смежная услуга от другого специалиста салона (окраска + уход, маникюр + педикюр) — удерживает клиента внутри одного места.</span></div>
+  </div>
+</section>
+</main>
+<footer>
+  <p>BEAUTY.PRO · гид по индустрии красоты для мастеров и владельцев студий</p>
+  <p class="foot-dim">Материалы носят информационный характер и не заменяют консультацию специалиста</p>
+</footer>
+<button id="toTop" title="Наверх">↑</button>
+<script>
+  // progress bar
+  const bar = document.getElementById('progress');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, { passive: true });
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('vis','visible'); io.unobserve(e.target); }
+  }), { threshold: 0, rootMargin: '0px 0px -80px 0px' });
+  document.querySelectorAll('.sec, .reveal, .tl-item, .myth, .gl').forEach(el => io.observe(el));
+
+  // QA accordions
+  document.querySelectorAll('.qa-q').forEach(btn => btn.addEventListener('click', () => {
+    const qa = btn.parentElement, body = qa.querySelector('.qa-a');
+    const open = qa.classList.toggle('open');
+    body.style.maxHeight = open ? body.scrollHeight + 'px' : '0';
+  }));
+
+  // category tabs
+  document.querySelectorAll('.cat-tabs').forEach(wrap => {
+    wrap.querySelectorAll('.cat-tab').forEach(t => t.addEventListener('click', () => {
+      wrap.querySelectorAll('.cat-tab').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.cat-pane').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      const panel = document.querySelector('.cat-pane[data-panel="' + t.dataset.cat + '"]');
+    if (panel) panel.classList.add('active');
+    }));
+  });
+
+  // stat counters
+  const ioStat = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    ioStat.unobserve(e.target);
+    const target = +e.target.dataset.count, suf = e.target.dataset.suffix || '';
+    const fmt = n => n >= 1000000 ? (n/1000000).toFixed(1).replace('.', ',') + ' млн' : n >= 1000 ? n.toLocaleString('ru-RU') : n;
+    const t0 = performance.now();
+    (function step(t) {
+      const p = Math.min((t - t0) / 1400, 1);
+      e.target.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3)))) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }), { threshold: .4 });
+  document.querySelectorAll('.stat b').forEach(el => ioStat.observe(el));
+
+  // checklist toggle
+  document.querySelectorAll('.check-item input').forEach(cb => {
+    cb.addEventListener('change', () => cb.closest('.check-item').classList.toggle('done', cb.checked));
+  });
+
+  // to top
+  const tt = document.getElementById('toTop');
+  addEventListener('scroll', () => tt.classList.toggle('show', scrollY > 700), { passive: true });
+  tt.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
